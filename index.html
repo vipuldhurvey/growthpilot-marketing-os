@@ -129,6 +129,7 @@
 
     <section id="audit" class="section panel">
       <div class="section-head"><div><h2>Website audit & data extractor</h2><p>Paste HTML or page text from a site you own / have permission to analyse. Nothing is uploaded.</p></div><span class="tag">Web scraping skills, done ethically</span></div>
+      <div class="row"><input id="auditUrl" type="url" placeholder="https://your-website.com — live server-side audit" style="flex:1"><button class="btn" id="runUrlAudit">Audit live URL</button></div>
       <textarea id="auditInput" rows="7" placeholder="Paste HTML here… e.g. &lt;title&gt;Best Dentist in Pune&lt;/title&gt; &lt;meta name=&quot;description&quot; content=&quot;…&quot;&gt; &lt;h1&gt;…&lt;/h1&gt;"></textarea>
       <div class="row"><button class="btn" id="runAudit">Run audit</button><button class="btn ghost" id="sampleAudit">Load sample</button></div>
       <div id="auditResult" class="stack"></div>
@@ -138,10 +139,11 @@
       <h2>Roadmap: from demo to job-ready product</h2>
       <div class="grid cards">
         <article><h3>Phase 1 — Now</h3><p>Modern responsive UI, ads forecast, CRM, content + email generators, website audit, CSV export.</p></article>
-        <article><h3>Phase 2 — APIs</h3><p>Connect Meta Marketing API, Google Ads API, GA4, Search Console and a real database (Supabase/Postgres).</p></article>
+        <article><h3>Phase 2 — APIs ✅ Live</h3><p>Serverless APIs on Vercel: /api/leads, /api/audit, /api/forecast, /api/integrations. Supabase/Postgres schema ready; Meta & Google Ads connect via env vars.</p></article>
         <article><h3>Phase 3 — Automation</h3><p>WhatsApp/email follow-up sequences, lead scoring, scheduled reports and AI ad-copy testing.</p></article>
         <article><h3>Phase 4 — SaaS</h3><p>Login, teams, billing, client reports and white-label dashboards for agencies.</p></article>
       </div>
+      <div class="panel"><h3>Phase 2 integration status</h3><div id="integrations" class="stack"><div class="item">Checking /api/integrations…</div></div></div>
       <div class="panel hire">
         <h3>What this project proves to an employer</h3>
         <p>Frontend development (HTML/CSS/JS), product thinking, digital marketing fundamentals, funnel & ROAS maths, data handling, ethical lead generation, SEO basics, and deployment with GitHub + Vercel.</p>

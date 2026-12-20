@@ -44,3 +44,17 @@ python3 -m http.server 8000
 Frontend development · digital marketing (Google/Meta ads, social, email) ·
 funnel & ROAS maths · SEO fundamentals · data handling · ethical lead generation ·
 product thinking · Git/GitHub workflow · cloud deployment (Vercel)
+
+## Phase 2 — Real APIs & database ✅
+Serverless API routes (Vercel Functions, Node.js):
+- `GET /api/health` — service + storage status
+- `GET|POST|PATCH /api/leads` — lead CRM API with consent validation
+- `GET /api/audit?url=https://example.com` — live server-side website audit (SSRF-safe, timeout + size caps)
+- `POST /api/forecast` — campaign forecast maths as an API
+- `GET /api/integrations` — Meta / Google Ads / Supabase configuration status (no secrets exposed)
+
+Database: **Supabase (Postgres)**. Run `supabase/schema.sql` in the Supabase SQL editor,
+then add `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in Vercel → Settings →
+Environment Variables (see `.env.example`). Until then the leads API runs in a
+clearly-labelled demo-memory mode. Meta Marketing API and Google Ads API connect
+the same way once you have developer access + tokens; secrets stay server-side.

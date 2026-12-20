@@ -139,3 +139,47 @@ $("#runAudit").addEventListener("click", () => {
      Links: ${esc(links.slice(0,8).join(", ")||"—")}<br>
      Emails on page: ${esc(emails.join(", ")||"—")}<br>Phones: ${esc(phones.join(", ")||"—")}</small></div>`;
 });
+
+/* Phase 2: real APIs */
+(async () => {
+  try {
+    const r = await fetch("/api/integrations"); const d = await r.json();
+    $("#integrations").innerHTML = d.integrations.map(i =>
+      `<div class="item"><strong>${i.configured ? "✅" : "⚙️"} ${esc(i.name)}</strong><br><small>${esc(i.docs)}${i.configured ? "" : " Needs: " + i.needs.join(", ")}</small></div>`).join("");
+  } catch { $("#integrations").innerHTML = `<div class="item">API not reachable in local file mode — deploy to Vercel to enable Phase 2.</div>`; }
+  try {
+    const r = await fetch("/api/leads"); const d = await r.json();
+    if (d.ok && Array.isArray(d.leads) && d.leads.length) {
+      leads = d.leads.map(l => ({...l})); saveLeads(); renderLeads();
+      console.info("GrowthPilot leads storage:", d.storage);
+    }
+  } catch {}
+})();
+
+document.querySelector("#leadForm").addEventListener("submit", async () => {
+  const lead = leads[0]; if (!lead) return;
+  try {
+    const r = await fetch("/api/leads", { method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({...lead, consent: true}) });
+    const d = await r.json();
+    if (d.ok && d.lead && d.lead.id) { lead.id = d.lead.id; saveLeads(); }
+  } catch {}
+});
+
+$("#runUrlAudit").addEventListener("click", async () => {
+  const url = $("#auditUrl").value.trim();
+  if (!url) { $("#auditResult").innerHTML = `<div class="item">Enter a live URL first, e.g. https://example.com</div>`; return; }
+  $("#auditResult").innerHTML = `<div class="item">Auditing ${esc(url)} on the server…</div>`;
+  try {
+    const r = await fetch("/api/audit?url=" + encodeURIComponent(url));
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || "Audit failed");
+    $("#auditResult").innerHTML =
+      `<div class="item"><span class="score">${d.score}/100</span><br>${d.checks.map(c => `${c.ok ? "✅" : "❌"} ${esc(c.label)}`).join("<br>")}</div>
+       <div class="item"><strong>Extracted from ${esc(d.url)}</strong><br><small>Title: ${esc(d.extracted.title || "—")}<br>
+       Description: ${esc(d.extracted.description || "—")}<br>H1: ${esc(d.extracted.h1.join(" | ") || "—")}<br>
+       Links: ${d.extracted.linkCount} · Emails on page: ${esc(d.extracted.emailsOnPage.join(", ") || "—")}</small></div>`;
+  } catch (e) {
+    $("#auditResult").innerHTML = `<div class="item">⚠️ ${esc(e.message)}</div>`;
+  }
+});
