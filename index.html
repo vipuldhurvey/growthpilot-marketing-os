@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GrowthPilot — Lead & Campaign Command Center</title>
+  <meta name="description" content="A real-world marketing OS for small businesses: plan Google & Meta ads, manage leads, build email and social campaigns, and audit websites in one place." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top"><span class="logo">G</span> GrowthPilot</a>
+    <nav>
+      <a href="#dashboard">Dashboard</a><a href="#planner">Ads Planner</a><a href="#leads">Leads</a>
+      <a href="#content">Content</a><a href="#audit">Web Audit</a><a href="#roadmap">Roadmap</a>
+    </nav>
+    <a class="btn small" href="#planner">Plan a campaign</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Modern website · Digital marketing · Lead generation</p>
+        <h1>Stop guessing where your next customer comes from.</h1>
+        <p class="lead">GrowthPilot solves a real problem for local businesses and freelancers: ad money is spent across Google, Meta, social and email — but nobody knows what actually produced a lead. Plan the budget, generate the creative, capture the lead, and follow up, all in one command center.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#planner">Calculate my campaign</a>
+          <a class="btn ghost" href="#leads">Open lead pipeline</a>
+        </div>
+        <div class="chips">
+          <span>Google Ads</span><span>Meta Ads</span><span>Social Media</span><span>Email Marketing</span>
+          <span>SEO Audit</span><span>Web Data Extractor</span><span>CRM Pipeline</span><span>Analytics</span>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Sample performance">
+        <div class="card-head"><strong>This month</strong><span class="live">● Live demo data</span></div>
+        <div class="kpis">
+          <div><small>Ad spend</small><b id="kpiSpend">₹48,500</b></div>
+          <div><small>Leads</small><b id="kpiLeads">326</b></div>
+          <div><small>Cost / lead</small><b id="kpiCpl">₹149</b></div>
+          <div><small>Revenue</small><b>₹3.9L</b></div>
+        </div>
+        <div class="bars" id="channelBars"></div>
+        <p class="muted">Meta is producing the cheapest leads this week. Shift 15% of Google budget and re-test for 7 days.</p>
+      </aside>
+    </section>
+
+    <section id="dashboard" class="section">
+      <h2>One dashboard, every channel</h2>
+      <p class="section-lead">Built to demonstrate the exact skills agencies and startups hire for: frontend development, marketing analytics, funnel thinking, and clean product UI.</p>
+      <div class="grid cards">
+        <article><h3>🎯 Paid Ads</h3><p>Budget, CPC, conversion rate, expected leads, CPL and ROAS for Google & Meta before you spend a rupee.</p></article>
+        <article><h3>🧲 Lead CRM</h3><p>Capture leads with consent, move them through a pipeline, filter by status and export to CSV for follow-up.</p></article>
+        <article><h3>✉️ Email Marketing</h3><p>Subject-line generator, campaign preview and a spam-word checker so emails land in the inbox.</p></article>
+        <article><h3>📱 Social Content</h3><p>A 7-day content calendar generator for Instagram, LinkedIn and Facebook from one niche input.</p></article>
+        <article><h3>🔎 Website Audit</h3><p>Paste page HTML/text you own or may analyse and extract title, meta, headings, links and contact points.</p></article>
+        <article><h3>📈 Funnel Analytics</h3><p>See which channel deserves more budget using cost-per-lead instead of vanity metrics like likes.</p></article>
+      </div>
+    </section>
+
+    <section id="planner" class="section panel">
+      <div class="section-head"><div><h2>Ads campaign planner</h2><p>Google Ads vs Meta Ads — forecast before launch.</p></div><span class="tag">Calculator</span></div>
+      <div class="grid two">
+        <form id="plannerForm" class="form">
+          <label>Business / offer<input id="biz" value="Dental Clinic — Teeth Whitening" required></label>
+          <label>Channel
+            <select id="channel"><option>Meta Ads</option><option>Google Ads</option><option>Social Organic</option><option>Email Marketing</option></select>
+          </label>
+          <div class="grid two tight">
+            <label>Monthly budget (₹)<input id="budget" type="number" min="500" value="30000"></label>
+            <label>Avg. CPC (₹)<input id="cpc" type="number" min="1" step="0.5" value="28"></label>
+            <label>Conversion rate %<input id="cvr" type="number" min="0.1" step="0.1" value="6"></label>
+            <label>Sale value (₹)<input id="sale" type="number" min="100" value="4999"></label>
+            <label>Close rate %<input id="close" type="number" min="1" max="100" value="18"></label>
+          </div>
+          <button class="btn" type="submit">Generate forecast & ad copy</button>
+        </form>
+        <div>
+          <div id="forecast" class="result"></div>
+          <h3>Ad copy variants</h3>
+          <div id="adCopy" class="stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="leads" class="section panel">
+      <div class="section-head"><div><h2>Lead pipeline (CRM)</h2><p>Consent-first lead capture — the ethical alternative to scraping emails. Data stays in your browser.</p></div>
+      <button class="btn small ghost" id="exportCsv">Export CSV</button></div>
+      <form id="leadForm" class="lead-form">
+        <input id="leadName" placeholder="Name" required>
+        <input id="leadEmail" type="email" placeholder="Email" required>
+        <input id="leadPhone" placeholder="Phone / WhatsApp">
+        <select id="leadSource"><option>Meta Ads</option><option>Google Ads</option><option>Instagram</option><option>Website</option><option>Email</option><option>Referral</option></select>
+        <label class="check"><input id="leadConsent" type="checkbox" required> They agreed to be contacted</label>
+        <button class="btn small" type="submit">Add lead</button>
+      </form>
+      <div class="filters" id="leadFilters">
+        <button data-filter="All" class="active">All</button><button data-filter="New">New</button>
+        <button data-filter="Contacted">Contacted</button><button data-filter="Qualified">Qualified</button><button data-filter="Won">Won</button>
+      </div>
+      <div id="leadList" class="stack"></div>
+    </section>
+
+    <section id="content" class="section">
+      <div class="grid two">
+        <div class="panel">
+          <h2>7-day social calendar</h2>
+          <form id="contentForm" class="form">
+            <label>Niche<input id="niche" value="fitness coach for busy professionals"></label>
+            <label>Platform<select id="platform"><option>Instagram</option><option>LinkedIn</option><option>Facebook</option><option>YouTube Shorts</option></select></label>
+            <button class="btn" type="submit">Generate calendar</button>
+          </form>
+          <div id="calendar" class="stack"></div>
+        </div>
+        <div class="panel">
+          <h2>Email campaign builder</h2>
+          <form id="emailForm" class="form">
+            <label>Offer<input id="offer" value="Free website audit worth ₹4,999"></label>
+            <label>Audience<input id="audience" value="local business owners"></label>
+            <label>Draft<textarea id="emailBody" rows="4">Hi {{name}}, we found 3 quick fixes that can bring you more calls from Google. Want the free report?</textarea></label>
+            <button class="btn" type="submit">Build email</button>
+          </form>
+          <div id="emailResult" class="stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="audit" class="section panel">
+      <div class="section-head"><div><h2>Website audit & data extractor</h2><p>Paste HTML or page text from a site you own / have permission to analyse. Nothing is uploaded.</p></div><span class="tag">Web scraping skills, done ethically</span></div>
+      <textarea id="auditInput" rows="7" placeholder="Paste HTML here… e.g. &lt;title&gt;Best Dentist in Pune&lt;/title&gt; &lt;meta name=&quot;description&quot; content=&quot;…&quot;&gt; &lt;h1&gt;…&lt;/h1&gt;"></textarea>
+      <div class="row"><button class="btn" id="runAudit">Run audit</button><button class="btn ghost" id="sampleAudit">Load sample</button></div>
+      <div id="auditResult" class="stack"></div>
+    </section>
+
+    <section id="roadmap" class="section">
+      <h2>Roadmap: from demo to job-ready product</h2>
+      <div class="grid cards">
+        <article><h3>Phase 1 — Now</h3><p>Modern responsive UI, ads forecast, CRM, content + email generators, website audit, CSV export.</p></article>
+        <article><h3>Phase 2 — APIs</h3><p>Connect Meta Marketing API, Google Ads API, GA4, Search Console and a real database (Supabase/Postgres).</p></article>
+        <article><h3>Phase 3 — Automation</h3><p>WhatsApp/email follow-up sequences, lead scoring, scheduled reports and AI ad-copy testing.</p></article>
+        <article><h3>Phase 4 — SaaS</h3><p>Login, teams, billing, client reports and white-label dashboards for agencies.</p></article>
+      </div>
+      <div class="panel hire">
+        <h3>What this project proves to an employer</h3>
+        <p>Frontend development (HTML/CSS/JS), product thinking, digital marketing fundamentals, funnel & ROAS maths, data handling, ethical lead generation, SEO basics, and deployment with GitHub + Vercel.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Built by Bipul Kumar (vipuldhurvey) · GrowthPilot Marketing OS · Deployed with Vercel</footer>
+  <script src="app.js"></script>
+</body>
+</html>
