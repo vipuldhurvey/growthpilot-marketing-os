@@ -15,7 +15,11 @@ async function supabase(path, options = {}) {
     ...options,
     headers: {
       apikey: process.env.SUPABASE_SERVICE_ROLE_KEY,
-      Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`,
+      // New Supabase secret keys (sb_secret_...) are not JWTs: send them only
+      // as apikey. Legacy service_role JWTs also go in Authorization.
+      ...(process.env.SUPABASE_SERVICE_ROLE_KEY.startsWith("sb_")
+        ? {}
+        : { Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}` }),
       "Content-Type": "application/json",
       Prefer: "return=representation",
       ...(options.headers || {})
