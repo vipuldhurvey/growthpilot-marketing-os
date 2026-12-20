@@ -33,3 +33,7 @@ create index if not exists leads_created_idx on public.leads (created_at desc);
 -- No public policies are created, so anon/browser access is denied by default.
 alter table public.leads enable row level security;
 alter table public.campaigns enable row level security;
+
+-- API access: service_role (server-side only) needs table privileges.
+grant select, insert, update, delete on public.leads to service_role;
+grant select, insert, update, delete on public.campaigns to service_role;
